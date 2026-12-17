@@ -1,0 +1,1622 @@
+/* Universal css */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #faf8f5;
+  color: #1c1917;
+}
+
+a {
+  text-decoration: none;
+}
+
+li {
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Jost", sans-serif;
+}
+
+.cover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.cover:hover {
+ transform: translateY(-8px);                    
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.slider-container .cover:hover {
+  border: none;
+  border-radius: 0;
+}
+
+/* Header dropdown */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 140px;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e7e2d8;
+  border-radius: 8px;
+  z-index: 10;
+}
+
+.dropdown:hover .dropdown-menu,
+.dropdown:focus-within .dropdown-menu {
+  display: flex;
+}
+
+.dropdown-menu a {
+  padding: 10px 16px;
+}
+
+.dropdown-menu a:hover {
+  background: #f2ede4;
+}
+
+/* Header css */
+
+.header {
+  background-color: #ffffff;
+  border-bottom: 1px solid #e7e2d8;
+}
+
+/* Row 1 */
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 48px;
+}
+
+.logo {
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 45px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #1c1917;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 480px;
+  height: 46px;
+  padding: 0 14px;
+  background: #f2ede4;
+  border-radius: 6px;
+}
+
+.search {
+  font-size: 18px;
+  color: #57534e;
+}
+
+.srchbar {
+  flex: 1;
+  height: 100%;
+  margin-left: 10px;
+  font-size: 16px;
+  background: transparent;
+  border: none;
+  outline: none;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  color: #1c1917;
+}
+
+.ic {
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.header-btn {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 14px;
+  color: #1c1917;
+  border: 1px solid #1c1917;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header-btn:hover {
+  background: #1c1917;
+  color: #faf8f5;
+}
+
+/* Row 2 */
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  padding: 12px 48px;
+  border-top: 1px solid #e7e2d8;
+}
+
+.nav a {
+  color: #1c1917;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color 0.2s ease;
+  text-transform: uppercase;
+}
+
+.nav a:hover {
+  color: #b45309;
+}
+
+/* Dropdown css */
+/* Paintings dropdown (gallerist style) */
+.nav .dropdown {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  margin: -12px 0;
+}
+
+.nav .dropdown-menu {
+  left: 0;
+  right: auto;
+  min-width: 260px;
+  padding: 12px 0;
+  background: #ffffff;
+  border: none;
+  border-radius: 0;
+  box-shadow: 0 8px 24px rgba(28, 25, 23, 0.12);
+}
+
+.nav .dropdown-menu a {
+  padding: 10px 28px;
+  font-size: 15px;
+  font-weight: 400;
+  text-transform: none;
+  white-space: nowrap;
+  color: #57534e;
+}
+
+.nav .dropdown-menu a:hover {
+  background: transparent;
+  color: #b45309;
+}
+
+/* Slider css */
+.slider-container {
+  position: relative;
+  overflow: hidden;
+  max-width: 1140px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.slider-container img {
+  width: 100%;
+  height: 650px;
+  object-fit: cover;
+  margin-top: 5px;
+}
+
+/* dark layer so white text is readable */
+.slider-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 25, 23, 0.45);
+  pointer-events: none;
+}
+
+/* dots inside the image */
+.slider-container .slick-dots {
+  bottom: 15px;
+  z-index: 3;
+}
+
+.slider-container .slick-dots li button:before {
+  color: #faf8f5;
+}
+
+/* text on top of slider */
+.hero-text {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #faf8f5;
+  padding: 20px;
+  pointer-events: none;
+}
+
+.hero-tag {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #f5d0a9;
+  margin-bottom: 12px;
+}
+
+.hero-text h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 3rem;
+  max-width: 650px;
+  margin-bottom: 25px;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 12px 32px;
+  color: #faf8f5;
+  border: 2px solid #faf8f5;
+  border-radius: 30px;
+  transition: all 0.3s ease;
+  pointer-events: auto;
+}
+
+.hero-btn:hover {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+
+/* Gallery css */
+.gall-container {
+  margin-right: auto;
+  margin-left: auto;
+  max-width: 1100px;
+}
+
+.gall-row {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.gall-col {
+  display: flex;
+}
+
+.gall-img {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+
+/* Footer css */
+.site-footer {
+  background-color: #1c1917;
+  border-top: 1px solid #e7e2d8;
+  margin-top: 90px;
+}
+
+.footer-group {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 45px 24px 55px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 28px;
+}
+
+.footer-column h4 {
+  color: #f5d0a9;
+  font-size: 19px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  letter-spacing: 0.4px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column li a {
+  color: #e7e2d8;
+}
+
+.footer-column a:hover {
+  color: #f5d0a9;
+}
+
+
+/* About css */
+.about {
+  font-family: sans-serif;
+  color: #1c1917;
+  background-color: #faf8f5;
+  padding-bottom: 40px;
+}
+
+.hero {
+  text-align: center;
+  padding: 50px 20px 20px;
+  max-width: 750px;
+  margin: auto;
+}
+
+.tag {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #b45309;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  margin: 10px 0;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 25px;
+  padding: 15px 0;
+  background: #ffffff;
+  border: 1px solid #e7e2d8;
+  border-radius: 8px;
+}
+
+.box {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+}
+
+.row {
+  display: flex;
+  gap: 20px;
+  margin-top: 15px;
+}
+
+.card,
+.info {
+  flex: 1;
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #f2ede4;
+}
+
+.card h3 {
+  margin-top: 8px;
+  font-size: 16px;
+}
+
+.info {
+  background: #1c1917;
+  color: #faf8f5;
+  padding: 18px;
+  border: 1px solid #e7e2d8;
+  border-radius: 8px;
+  height: 120px;
+}
+
+.info h3 {
+  color: #f5d0a9;
+}
+
+.info p {
+  font-size: 16px;
+  color: #e7e2d8;
+  margin-top: 6px;
+}
+
+.btn{
+  color: #1c1917;
+  background-color: #b45309;
+}
+
+/* Contact css */
+
+/* Banner */
+.contact-banner {
+  position: relative;
+  margin-top: 5px;
+}
+
+.contact-banner img {
+  width: 100%;
+  height: 450px;
+  object-fit: cover;
+  display: block;
+}
+
+.contact-banner-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  color: #faf8f5;
+  background: rgba(28, 25, 23, 0.6);
+}
+
+.contact-banner-text h1 {
+  font-size: 2.8rem;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+/* Info boxes (also used on Home page) */
+.contact-info {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 0 20px;
+  display: flex;
+  gap: 20px;
+}
+
+.info-box {
+  flex: 1;
+  text-align: center;
+  padding: 25px 15px;
+  background: #ffffff;
+  border: 1px solid #e7e2d8;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+
+.info-box:hover{
+  transform: translateY(-10px);
+   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12); 
+}
+
+.info-box h3 {
+  color: #1c1917;
+  margin-bottom: 8px;
+}
+
+.info-box p {
+  color: #57534e;
+}
+
+/* Form */
+.contact-form {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.contact-form h2 {
+  text-align: center;
+  color: #1c1917;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  padding: 12px;
+  font-size: 16px;
+  background: #ffffff;
+  border: 1px solid #d6cfc2;
+  border-radius: 8px;
+  font-family: inherit;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #b45309;
+}
+
+.contact-form button {
+  padding: 12px;
+  font-size: 16px;
+  color: #ffffff;
+  background: #1c1917;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.contact-form button:hover {
+  background: #b45309;
+}
+
+
+/* Home sections css */
+
+.h-section {
+  max-width: 1200px;
+  margin: 60px auto 0;
+  padding: 0 20px;
+}
+
+/* section heading */
+.h-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.h-head.center {
+  display: block;
+  text-align: center;
+}
+
+.h-head h2 {
+  color: #1c1917;
+}
+
+.h-head p {
+  color: #57534e;
+}
+
+.h-viewall {
+  color: #b45309;
+  font-weight: 500;
+}
+
+/* grids: 4 columns for paintings, 3 for cards */
+.h-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.h-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* painting card */
+.h-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.h-card h3 {
+  margin-top: 8px;
+  color: #1c1917;
+}
+
+.h-artist {
+  color: #57534e;
+}
+
+.h-price {
+  font-weight: bold;
+  color: #b45309;
+}
+
+/* category tiles */
+.h-cats {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+}
+
+.h-cat {
+  text-align: center;
+  color: #1c1917;
+  font-weight: 500;
+}
+
+.h-cat img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* browse by medium: 2 big images */
+.h-medium {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.h-medium-box {
+  position: relative;
+}
+
+.h-medium-box img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.h-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #faf8f5;
+  background: rgba(28, 25, 23, 0.5);
+}
+
+/* buyer section */
+.h-buyer {
+  margin-top: 60px;
+  padding: 50px 20px;
+  text-align: center;
+  background: #1c1917;
+  color: #faf8f5;
+}
+
+.h-buyer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.h-tag {
+  color: #f5d0a9;
+  margin-bottom: 8px;
+}
+
+.h-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+}
+
+.h-step {
+  padding: 20px;
+  background: #ffffff;
+  color: #1c1917;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease-in;
+}
+
+.h-step:hover {
+  background-color: #b45309;
+  color: #ffffff;
+  transition: all 0.3s linear;
+}
+
+.h-step:hover h3,
+.h-step:hover p,
+.h-step:hover span {
+  color: #ffffff;
+}
+
+.h-step-no {
+  font-size: 24px;
+  font-weight: bold;
+  color: #b45309;
+}
+
+.h-step p {
+  color: #57534e;
+}
+
+.h-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 30px;
+  margin-top: 25px;
+  color: #e7e2d8;
+}
+
+.h-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  margin-bottom: 0px;
+}
+
+.h-buyer .hero-btn {
+  color: #faf8f5;
+  border-color: #faf8f5;
+}
+
+.h-buyer .hero-btn:hover {
+  background: #b45309;
+  border-color: #b45309;
+  color: #ffffff;
+}
+
+/* exhibition and museum cards */
+.h-info-card {
+  background: #ffffff;
+  border: 1px solid #e7e2d8;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.h-info-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.h-info-card:hover{
+  transform: translateY(-10px);                    
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.h-info-body {
+  padding: 15px;
+}
+
+.h-info-body p {
+  color: #57534e;
+}
+
+.h-date {
+  color: #b45309 !important;
+  font-weight: bold;
+}
+
+/* reviews */
+.h-review {
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e7e2d8;
+  border-radius: 8px;
+}
+
+.h-review p {
+  margin-bottom: 10px;
+  color: #57534e;
+}
+
+.artist-cta {
+  margin-top: 70px;
+  padding: 60px 20px;
+  text-align: center;
+  color: #faf8f5;
+  background: #1c1917;
+}
+
+.artist-card {
+  text-align: center;
+}
+
+.artist-cta p {
+  margin: 10px 0 25px;
+  color: #e7e2d8;
+}
+
+/* mobile */
+@media (max-width: 768px) {
+  .h-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .h-grid-3,
+  .h-medium,
+  .h-steps { grid-template-columns: 1fr; }
+  .h-cats { grid-template-columns: repeat(2, 1fr); }
+  .h-buttons { flex-direction: column; align-items: center; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+  .contact-info,
+  .header-top {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .search-box {
+    order: 3;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .nav {
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: 12px 16px;
+    overflow-x: auto;
+  }
+
+  .slider-container img {
+    height: 400px;
+  }
+
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+
+  /* Artwork  */
+  .gallery-slider img {
+    height: 220px;
+  }
+
+  .gallery-slider .hero-text h1 {
+    font-size: 1.5rem;
+  }
+
+  .art-filters {
+    flex-direction: column;
+  }
+
+  .art-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .art-img-box img {
+    height: 190px;
+  }
+}
+
+/* Login and Register pages */
+.auth-page {
+  background: #f2ede4;
+  padding: 60px 20px;
+  margin-top: 5px;
+}
+
+.auth-card {
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 35px 25px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(28, 25, 23, 0.08);
+}
+
+.auth-card h2 {
+  text-align: center;
+  color: #1c1917;
+}
+
+.auth-card .contact-form {
+  padding: 0;
+}
+
+.auth-text {
+  text-align: center;
+  color: #57534e;
+  margin: 10px 0 20px;
+}
+
+.auth-text a {
+  color: #b45309;
+  font-weight: 500;
+}
+
+/* Artwork css */
+
+.art-wrap {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+
+.art-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.art-filters .cat-list {
+  justify-content: flex-start;
+}
+
+.chip {
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #1c1917;
+  background: #ffffff;
+  border: 1px solid #d6cfc2;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.chip:hover,
+.chip.active {
+  color: #ffffff;
+  background: #1c1917;
+  border-color: #1c1917;
+}
+
+.art-filters select {
+  padding: 9px 14px;
+  font-size: 14px;
+  border: 1px solid #d6cfc2;
+  border-radius: 8px;
+}
+
+.art-count {
+  margin: 25px 0 15px;
+  color: #57534e;
+}
+
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.art-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  background: #f2ede4;
+  display: block;
+}
+
+.art-card h3 {
+  margin-top: 10px;
+  font-size: 16px;
+  color: #1c1917;
+}
+
+.art-title {
+  color: #57534e;
+  font-style: italic;
+}
+
+.art-small {
+  font-size: 13px;
+  color: #57534e;
+}
+
+.art-price {
+  margin-top: 6px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+/* Painting css */
+/* ===== Paintings page ===== */
+
+.art-wrap {
+  max-width: 1200px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+
+/* Title and short text */
+.art-head {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.art-head h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  font-size: 2.2rem;
+  color: #1c1917;
+}
+
+.art-head p {
+  max-width: 650px;
+  margin: 8px auto 0;
+  color: #57534e;
+}
+
+/* Row with category buttons (left) and dropdowns (right) */
+.art-filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.cat-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.chip {
+  padding: 8px 20px;
+  font-size: 14px;
+  color: #1c1917;
+  background: #ffffff;
+  border: 1px solid #d6cfc2;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.chip:hover,
+.chip.active {
+  color: #ffffff;
+  background: #1c1917;
+  border-color: #1c1917;
+}
+
+.art-selects {
+  display: flex;
+  gap: 10px;
+}
+
+.art-selects select {
+  padding: 9px 14px;
+  font-size: 14px;
+  background: #ffffff;
+  border: 1px solid #d6cfc2;
+  border-radius: 8px;
+}
+
+.art-count {
+  margin: 25px 0 15px;
+  color: #57534e;
+}
+
+/* Paintings grid */
+.art-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.art-card {
+  display: block;
+  color: #1c1917;
+}
+
+.art-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+  background: #f2ede4;
+}
+
+.art-card:hover img {
+  opacity: 0.9;
+}
+
+.art-card h3 {
+  margin-top: 10px;
+  font-size: 16px;
+}
+
+.art-title {
+  font-size: 14px;
+  color: #57534e;
+}
+
+.art-price {
+  margin-top: 6px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .art-filters {
+    flex-direction: column;
+  }
+
+  .art-selects {
+    flex-wrap: wrap;
+  }
+
+  .art-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .art-card img {
+    height: 190px;
+  }
+}
+
+/* ArtworkDetail css */
+/* ===== ARTWORK DETAILS PAGE ===== */
+
+.det-wrap {
+  max-width: 1100px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+}
+
+.det-back {
+  color: #b45309;
+  font-weight: 500;
+}
+
+/* image on the left, details on the right */
+.det-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 20px;
+}
+
+.det-img {
+  width: 100%;
+  max-height: 600px;
+  object-fit: cover;
+}
+
+/* text */
+.det-info h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  color: #1c1917;
+}
+
+.det-artist {
+  color: #57534e;
+}
+
+.det-price {
+  margin: 15px 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: #b45309;
+}
+
+.det-list {
+  margin-bottom: 15px;
+  line-height: 1.8;
+  color: #57534e;
+}
+
+.det-text {
+  margin-bottom: 25px;
+  color: #57534e;
+}
+
+/* buttons */
+.det-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.det-add,
+.det-save {
+  padding: 13px 28px;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.det-add {
+  display: inline-block;
+  color: #ffffff;
+  background: #1c1917;
+  border: 1px solid #1c1917;
+  margin-right: 10px;
+}
+
+.det-add:hover {
+  background: #b45309;
+  border-color: #b45309;
+}
+
+.det-save {
+  color: #1c1917;
+  background: #ffffff;
+  border: 1px solid #1c1917;
+}
+
+.det-save:hover {
+  border-color: #b45309;
+  color: #b45309;
+}
+
+/* reviews */
+.det-reviews {
+  margin-top: 60px;
+}
+
+.det-review {
+  margin-top: 15px;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e7e2d8;
+  border-radius: 8px;
+}
+
+.det-stars {
+  color: #b45309;
+}
+
+/* Sell Paintings page */
+.sell-offer {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  padding: 30px 20px;
+  text-align: center;
+  border: 1px solid #e7e2d8;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.sell-offer p{
+  margin-top: 15px;
+}
+
+.sell-old-price {
+  text-decoration: line-through;
+  color: #57534e;
+  font-size: 18px;
+  font-weight: normal;
+}
+
+.sell-actions {
+  margin-top: 20px;
+}
+
+.h-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+/* phone: one column */
+@media (max-width: 768px) {
+  .det-grid,
+  .h-grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .det-buttons {
+    flex-direction: column;
+  }
+}
+
+/* ===== Demo note (small grey text) ===== */
+.demo-note {
+  margin-top: 10px;
+  font-size: 13px;
+  text-align: center;
+  color: #64748b;
+}
+
+
+/* ===== Artist checkout page ===== */
+.co-wrap {
+  max-width: 1000px;
+  margin: 40px auto 0;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 40px;
+}
+
+.co-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.co-form h2 {
+  margin-top: 15px;
+  font-size: 20px;
+  color: #1e293b;
+}
+
+.co-input {
+  padding: 12px;
+  font-size: 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+}
+
+.co-input:focus {
+  outline: none;
+  border-color: #1e5abb;
+}
+
+.co-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.co-pay {
+  margin-top: 10px;
+  padding: 14px;
+  font-size: 17px;
+  color: #ffffff;
+  background: #1e293b;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.co-pay:hover {
+  background: #1e5abb;
+}
+
+/* order summary */
+.co-summary {
+  align-self: start;
+  padding: 25px;
+  background: #eeeff1;
+  border-radius: 10px;
+}
+
+.co-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+}
+
+.co-old {
+  color: #64748b;
+  text-decoration: line-through;
+}
+
+.co-total {
+  padding-top: 12px;
+  border-top: 1px solid #cbd5e1;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* phone: one column */
+@media (max-width: 768px) {
+  .co-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =========================================================
+   ARTIST PROFILE PAGE
+   ========================================================= */
+
+/* round artist picture (or a letter inside a dark circle) */
+.avatar {
+  width: 110px;
+  height: 110px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  object-fit: cover;
+  border-radius: 50%;
+  font-family: Georgia, serif;
+  font-size: 42px;
+  color: #ffffff;
+  background: #1e293b;
+}
+
+/* small version, used on the painting details page */
+.avatar-small {
+  width: 36px;
+  height: 36px;
+  font-size: 16px;
+}
+
+/* grey box: picture on the left, info on the right */
+.ap-head {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  padding: 30px;
+  background: #eeeff1;
+  border-radius: 10px;
+}
+
+.ap-head h1 {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  color: #1e293b;
+}
+
+.ap-city,
+.ap-count {
+  margin-top: 4px;
+  color: #64748b;
+}
+
+.ap-bio {
+  margin-top: 8px;
+  color: #475569;
+}
+
+/* "Paintings by ..." heading */
+.ap-title {
+  margin: 40px 0 20px;
+  color: #1e293b;
+}
+
+/* artist picture and name on the painting details page */
+.det-seller {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  color: #1e293b;
+}
+
+.det-seller:hover {
+  color: #1e5abb;
+}
+
+/* phone: picture on top, text below */
+@media (max-width: 768px) {
+  .ap-head {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+/* Our Team page */
+.artist-card {
+  text-align: center;
+}
+
+.artist-card img {
+  height: 260px;
+  border-radius: 12px;
+}
+
+/* ===== ADMIN PANEL ===== */
+
+.adm-wrap {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.adm-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+  color: #ffffff;
+  border-radius: 10px;
+}
+
+.adm-logout {
+  padding: 8px 18px;
+  background: #ffffff;
+  color: #4c1d95;
+  border: none;
+  border-radius: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.adm-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.adm-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.adm-card {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e9d5ff;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.adm-card p {
+  color: #6b5b7b;
+  margin-bottom: 8px;
+}
+
+.adm-card h3 {
+  font-size: 28px;
+  color: #7c3aed;
+}
+
+.adm-box {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #e9d5ff;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+
+.adm-box h3 {
+  margin-bottom: 18px;
+  color: #3b0764;
+}
+
+.adm-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.adm-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #d8b4fe;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.adm-table th,
+.adm-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid #f3e8ff;
+}
+
+.adm-table th {
+  background: #faf5ff;
+  color: #4c1d95;
+}
+
+.adm-btn {
+  padding: 6px 14px;
+  margin-right: 8px;
+  border: none;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.adm-btn.ok {
+  background: #7c3aed;
+}
+
+.adm-btn.no {
+  background: #db2777;
+}
+
+@media (max-width: 768px) {
+  .adm-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
