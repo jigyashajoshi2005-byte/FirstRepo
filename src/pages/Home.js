@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Slider from "react-slick";
@@ -17,6 +18,128 @@ function Home() {
         fade: true,
         arrows: false,
     };
+
+    // Each painting has its own details and unique ID.
+    const bestSellers = [
+        {
+            id: 101,
+            title: "Whispering Tree",
+            artist: "Rohan Patel",
+            category: "Landscape",
+            price: 18000,
+            img: require('../assets/seller_1.avif')
+        },
+        {
+            id: 8,
+            title: "Mriga Van Shobha",
+            artist: "Soyli Saha",
+            category: "Madhubani",
+            price: 3899,
+            img: require('../assets/seller_2.png')
+        },
+        {
+            id: 9,
+            title: "Chromatic Peaks of Life",
+            artist: "Ishaan Shah",
+            category: "Abstract",
+            price: 2999,
+            img: require('../assets/seller_3.avif')
+        },
+        {
+            id: 4,
+            title: "Pop Burst",
+            artist: "Ishaan Shah",
+            category: "Pop Art",
+            price: 2999,
+            img: require('../assets/seller_4.avif')
+        }
+    ];
+
+    const madhubaniPaintings = [
+        {
+            id: 11,
+            title: "Gond Forest Chronicles",
+            artist: "Soyli Saha",
+            category: "Madhubani",
+            price: 2999,
+            img: require('../assets/madhu_1.avif')
+        },
+        {
+            id: 12,
+            title: "Pakshi Lok Rang",
+            artist: "Soyli Saha",
+            category: "Madhubani",
+            price: 3899,
+            img: require('../assets/madhu_2.png')
+        },
+        {
+            id: 13,
+            title: "Floral Grace of Mithila",
+            artist: "Bhaskar Chitrakar",
+            category: "Madhubani",
+            price: 9000,
+            img: require('../assets/madhu_3.jpg')
+        },
+        {
+            id: 14,
+            title: "The Royal Pushp Gajraj",
+            artist: "Bhaskar Chitrakar",
+            category: "Madhubani",
+            price: 11000,
+            img: require('../assets/madhu_4.jpg')
+        }
+    ];
+
+    const landscapePaintings = [
+        {
+            id: 102,
+            title: "Majestic Snow Peaks",
+            artist: "Rohan Patel",
+            category: "Landscape",
+            price: 38999,
+            img: require('../assets/land_1.avif')
+        },
+        {
+            id: 103,
+            title: "City of Moments",
+            artist: "Rohan Patel",
+            category: "Landscape",
+            price: 27800,
+            img: require('../assets/land_2.png')
+        },
+        {
+            id: 104,
+            title: "City at Dusk",
+            artist: "Rohan Patel",
+            category: "Landscape",
+            price: 18000,
+            img: require('../assets/land_3.avif')
+        },
+        {
+            id: 105,
+            title: "Valley of Red Dreams",
+            artist: "Rohan Patel",
+            category: "Landscape",
+            price: 20000,
+            img: require('../assets/land_4.avif')
+        }
+    ];
+
+    // Opens the selected painting's own details page.
+    const renderArtwork = (art) => (
+        <Link
+            to={`/artwork/${art.id}`}
+            state={{ art }}
+            className="h-card"
+            key={art.id}
+        >
+            <img src={art.img} alt={art.title} className="cover" />
+            <h3>{art.title}</h3>
+            <p className="h-price">
+                from ₹{art.price.toLocaleString('en-IN')}
+            </p>
+        </Link>
+    );
 
     return (
         <>
@@ -54,22 +177,27 @@ function Home() {
                         <img src={require('../assets/about_1.jpg')} alt="Abstract" className="cover" />
                         <span>Abstract</span>
                     </Link>
+
                     <Link to="/paintings?category=Portrait" className="h-cat">
                         <img src={require('../assets/about_2.jpg')} alt="Portrait" className="cover" />
                         <span>Portrait</span>
                     </Link>
+
                     <Link to="/paintings?category=Landscape" className="h-cat">
                         <img src={require('../assets/about_3.avif')} alt="Landscape" className="cover" />
                         <span>Landscape</span>
                     </Link>
+
                     <Link to="/paintings?category=Pop Art" className="h-cat">
                         <img src={require('../assets/about_5.webp')} alt="Pop Art" className="cover" />
                         <span>Pop Art</span>
                     </Link>
+
                     <Link to="/paintings?category=Cubism" className="h-cat">
                         <img src={require('../assets/about_9.webp')} alt="Cubism" className="cover" />
                         <span>Cubism</span>
                     </Link>
+
                     <Link to="/paintings?category=Madhubani" className="h-cat">
                         <img src={require('../assets/madhu_1.avif')} alt="Madhubani" className="cover" />
                         <span>Madhubani</span>
@@ -85,26 +213,7 @@ function Home() {
                 </div>
 
                 <div className="h-grid-4">
-                    <Link to="/paintings?category=Landscape" className="h-card">
-                        <img src={require('../assets/seller_1.avif')} alt="Whispering Tree" className="cover" />
-                        <h3>Whispering Tree</h3>
-                        <p className="h-price">from ₹18000</p>
-                    </Link>
-                    <Link to="/paintings?category=Madhubani" className="h-card">
-                        <img src={require('../assets/seller_2.png')} alt="Mriga Van Shobha" className="cover" />
-                        <h3>Mriga Van Shobha</h3>
-                        <p className="h-price">from ₹3899</p>
-                    </Link>
-                    <Link to="/paintings?category=Abstract" className="h-card">
-                        <img src={require('../assets/seller_3.avif')} alt="Chromatic Peaks of Life" className="cover" />
-                        <h3>Chromatic Peaks of Life</h3>
-                        <p className="h-price">from ₹2999</p>
-                    </Link>
-                    <Link to="/paintings?category=Pop Art" className="h-card">
-                        <img src={require('../assets/seller_4.avif')} alt="Pop Burst" className="cover" />
-                        <h3>Pop Burst</h3>
-                        <p className="h-price">from ₹2999</p>
-                    </Link>
+                    {bestSellers.map(renderArtwork)}
                 </div>
             </section>
 
@@ -112,30 +221,13 @@ function Home() {
             <section className="h-section">
                 <div className="h-head">
                     <h2>Madhubani Paintings</h2>
-                    <Link to="/paintings?category=Madhubani" className="h-viewall">View All →</Link>
+                    <Link to="/paintings?category=Madhubani" className="h-viewall">
+                        View All →
+                    </Link>
                 </div>
 
                 <div className="h-grid-4">
-                    <Link to="/paintings?category=Madhubani" className="h-card">
-                        <img src={require('../assets/madhu_1.avif')} alt="Gond Forest Chronicles" className="cover" />
-                        <h3>Gond Forest Chronicles</h3>
-                        <p className="h-price">from ₹2999</p>
-                    </Link>
-                    <Link to="/paintings?category=Madhubani" className="h-card">
-                        <img src={require('../assets/madhu_2.png')} alt="Pakshi Lok Rang" className="cover" />
-                        <h3>Pakshi Lok Rang</h3>
-                        <p className="h-price">from ₹3899</p>
-                    </Link>
-                    <Link to="/paintings?category=Madhubani" className="h-card">
-                        <img src={require('../assets/madhu_3.jpg')} alt="Floral Grace of Mithila" className="cover" />
-                        <h3>Floral Grace of Mithila</h3>
-                        <p className="h-price">from ₹9000</p>
-                    </Link>
-                    <Link to="/paintings?category=Madhubani" className="h-card">
-                        <img src={require('../assets/madhu_4.jpg')} alt="The Royal Pushp Gajraj" className="cover" />
-                        <h3>The Royal Pushp Gajraj</h3>
-                        <p className="h-price">from ₹11000</p>
-                    </Link>
+                    {madhubaniPaintings.map(renderArtwork)}
                 </div>
             </section>
 
@@ -143,30 +235,13 @@ function Home() {
             <section className="h-section">
                 <div className="h-head">
                     <h2>Landscape Paintings</h2>
-                    <Link to="/paintings?category=Landscape" className="h-viewall">View All →</Link>
+                    <Link to="/paintings?category=Landscape" className="h-viewall">
+                        View All →
+                    </Link>
                 </div>
 
                 <div className="h-grid-4">
-                    <Link to="/paintings?category=Landscape" className="h-card">
-                        <img src={require('../assets/land_1.avif')} alt="Majestic Snow Peaks" className="cover" />
-                        <h3>Majestic Snow Peaks</h3>
-                        <p className="h-price">from ₹38999</p>
-                    </Link>
-                    <Link to="/paintings?category=Landscape" className="h-card">
-                        <img src={require('../assets/land_2.png')} alt="City of Moments" className="cover" />
-                        <h3>City of Moments</h3>
-                        <p className="h-price">from ₹27800</p>
-                    </Link>
-                    <Link to="/paintings?category=Landscape" className="h-card">
-                        <img src={require('../assets/land_3.avif')} alt="City at Dusk" className="cover" />
-                        <h3>City at Dusk</h3>
-                        <p className="h-price">from ₹18000</p>
-                    </Link>
-                    <Link to="/paintings?category=Landscape" className="h-card">
-                        <img src={require('../assets/land_4.avif')} alt="Valley of Red Dreams" className="cover" />
-                        <h3>Valley of Red Dreams</h3>
-                        <p className="h-price">from ₹20000</p>
-                    </Link>
+                    {landscapePaintings.map(renderArtwork)}
                 </div>
             </section>
 
@@ -177,15 +252,16 @@ function Home() {
                 </div>
 
                 <div className="h-medium">
-                    <Link  className="h-medium-box">
-                        <img src={require('../assets/about_6.avif')} alt="Original Paintings"  />
+                    <Link to="/paintings" className="h-medium-box">
+                        <img src={require('../assets/about_6.avif')} alt="Original Paintings" />
                         <div className="h-overlay">
                             <h3>Original Paintings</h3>
                             <span>Shop now</span>
                         </div>
                     </Link>
-                    <Link  className="h-medium-box">
-                        <img src={require('../assets/about_8.webp')} alt="Fine Art Prints"  />
+
+                    <Link to="/paintings" className="h-medium-box">
+                        <img src={require('../assets/about_8.webp')} alt="Fine Art Prints" />
                         <div className="h-overlay">
                             <h3>Fine Art Prints</h3>
                             <span>Shop now</span>
@@ -206,16 +282,19 @@ function Home() {
                             <h3>Browse</h3>
                             <p>Search and filter art by style, price and artist.</p>
                         </div>
+
                         <div className="h-step">
                             <span className="h-step-no">2</span>
                             <h3>Choose</h3>
                             <p>View details, save favourites to your wishlist.</p>
                         </div>
+
                         <div className="h-step">
                             <span className="h-step-no">3</span>
                             <h3>Pay Safely</h3>
                             <p>Your money is held until the artwork reaches you.</p>
                         </div>
+
                         <div className="h-step">
                             <span className="h-step-no">4</span>
                             <h3>Receive</h3>
@@ -246,23 +325,25 @@ function Home() {
 
                 <div className="h-grid-3">
                     <div className="h-info-card">
-                        <img src={require('../assets/exhib_1.jpg')} alt="Colors of India"  />
+                        <img src={require('../assets/exhib_1.jpg')} alt="Colors of India" />
                         <div className="h-info-body">
                             <p className="h-date">15 – 30 Jan 2027</p>
                             <h3>Colors of India</h3>
                             <p>📍 Ahmedabad, Gujarat</p>
                         </div>
                     </div>
+
                     <div className="h-info-card">
-                        <img src={require('../assets/exhib_2.jpg')} alt="Modern Abstracts"  />
+                        <img src={require('../assets/exhib_2.jpg')} alt="Modern Abstracts" />
                         <div className="h-info-body">
                             <p className="h-date">10 – 22 Feb 2027</p>
                             <h3>Modern Abstracts</h3>
                             <p>📍 Mumbai, Maharashtra</p>
                         </div>
                     </div>
+
                     <div className="h-info-card">
-                        <img src={require('../assets/exhib_3.jpg')} alt="Faces & Stories"  />
+                        <img src={require('../assets/exhib_3.jpg')} alt="Faces & Stories" />
                         <div className="h-info-body">
                             <p className="h-date">5 – 18 Mar 2027</p>
                             <h3>Faces & Stories</h3>
@@ -281,13 +362,14 @@ function Home() {
 
                 <div className="h-grid-3">
                     <div className="h-info-card">
-                        <img src={require('../assets/mus_1.jpg')} alt="National Gallery of Modern Art"  />
+                        <img src={require('../assets/mus_1.jpg')} alt="National Gallery of Modern Art" />
                         <div className="h-info-body">
                             <p className="h-date">New Delhi</p>
                             <h3>National Gallery of Modern Art</h3>
                             <p>India's largest collection of modern and contemporary Indian art.</p>
                         </div>
                     </div>
+
                     <div className="h-info-card">
                         <img src={require('../assets/mus_2.jpg')} alt="Calico Museum of Textiles" />
                         <div className="h-info-body">
@@ -296,6 +378,7 @@ function Home() {
                             <p>A famous museum of Indian textiles, crafts and traditional art.</p>
                         </div>
                     </div>
+
                     <div className="h-info-card">
                         <img src={require('../assets/mus_3.jpg')} alt="Jehangir Art Gallery" />
                         <div className="h-info-body">
@@ -319,11 +402,13 @@ function Home() {
                         <p>“So easy to choose paintings and learn about the artists.”</p>
                         <h4>– Mayur S.</h4>
                     </div>
+
                     <div className="h-review">
                         <p className="h-date">Buyer</p>
                         <p>“I found a great painting within my budget and the whole process was very convenient.”</p>
                         <h4>– Leeladhar G.</h4>
                     </div>
+
                     <div className="h-review">
                         <p className="h-date">Artist</p>
                         <p>“Kalakriti gave me my own space to show my artwork to the whole world.”</p>

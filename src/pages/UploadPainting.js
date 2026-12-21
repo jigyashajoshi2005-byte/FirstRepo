@@ -9,19 +9,32 @@ function UploadPainting() {
     const handleSubmit = (e) => {
         e.preventDefault();
         const form = e.target;
+        const file = form.image.files[0];
 
-        const painting = {
-            title: form.paintingTitle.value,
-            artist: form.artistName.value,
-            category: form.category.value,
-            price: form.price.value,
+        const savePainting = (imgData) => {
+            const painting = {
+                id: Date.now(),
+                title: form.paintingTitle.value,
+                artist: form.artistName.value,
+                category: form.category.value,
+                price: Number(form.price.value),
+                img: imgData
+            };
+
+            const oldList = JSON.parse(localStorage.getItem('myPaintings')) || [];
+            oldList.push(painting);
+            localStorage.setItem('myPaintings', JSON.stringify(oldList));
+
+            navigate('/paintings');
         };
 
-        const oldList = JSON.parse(localStorage.getItem('myPaintings')) || [];
-        oldList.push(painting);
-        localStorage.setItem('myPaintings', JSON.stringify(oldList));
-
-        navigate('/paintings');
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = () => savePainting(reader.result);
+            reader.readAsDataURL(file);
+        } else {
+            savePainting(require('../assets/about_1.jpg'));
+        }
     };
 
     return (
@@ -44,7 +57,7 @@ function UploadPainting() {
                             <option>Madhubani</option>
                         </select>
                         <input type="number" name="price" placeholder="Price in ₹" required />
-                        <input type="file" name="image" placeholder="Upload image"/>
+                        <input type="file" name="image" accept="image/*" />
                         <button type="submit">Upload Painting</button>
                     </form>
                 </div>

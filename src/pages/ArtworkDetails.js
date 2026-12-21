@@ -13,11 +13,37 @@ function ArtworkDetails() {
                 <Header />
                 <div className="det-wrap">
                     <h2>Painting not found</h2>
-                    <Link to="/paintings">← Back to Paintings</Link>
+                    <Link to="/paintings" className="det-back">← Back to Paintings</Link>
                 </div>
                 <Footer />
             </>
         );
+    }
+
+    function addToCart() {
+        const cart = JSON.parse(localStorage.getItem('kalakritiCart')) || [];
+        const exists = cart.some((item) => item.id === art.id);
+        if (exists) {
+            alert('Already in cart');
+            return;
+        }
+        cart.push(art);
+        localStorage.setItem('kalakritiCart', JSON.stringify(cart));
+        window.dispatchEvent(new Event('kalakriti-storage-update'));
+        alert('Added to cart');
+    }
+
+    function saveToFavourites() {
+        const favs = JSON.parse(localStorage.getItem('kalakritiFavourites')) || [];
+        const exists = favs.some((item) => item.id === art.id);
+        if (exists) {
+            alert('Already in favourites');
+            return;
+        }
+        favs.push(art);
+        localStorage.setItem('kalakritiFavourites', JSON.stringify(favs));
+        window.dispatchEvent(new Event('kalakriti-storage-update'));
+        alert('Saved to favourites');
     }
 
     return (
@@ -50,10 +76,10 @@ function ArtworkDetails() {
                         </p>
 
                         <div className="det-buttons">
-                            <button className="det-add" onClick={() => alert("Added to cart")}>
+                            <button className="det-add" onClick={addToCart}>
                                 Add to Cart
                             </button>
-                            <button className="det-save" onClick={() => alert("Saved to favourites")}>
+                            <button className="det-save" onClick={saveToFavourites}>
                                 ♡ Save to Favourites
                             </button>
                         </div>

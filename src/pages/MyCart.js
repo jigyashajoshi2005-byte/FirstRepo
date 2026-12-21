@@ -54,9 +54,11 @@ function MyCart() {
 
                         <div className="co-summary">
                             <h2>Total: ₹{total}</h2>
-                            <Link to="/payment" state={{ total }} className="co-pay">
-                                Proceed to Payment
-                            </Link>
+                            <div style={{ marginTop: '16px' }}>
+                                <Link to="/payment" state={{ total }} className="co-pay">
+                                    Proceed to Payment
+                                </Link>
+                            </div>
                         </div>
                     </div>
                 )}

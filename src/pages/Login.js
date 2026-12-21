@@ -9,14 +9,16 @@ function Login() {
     const handleSubmit = (e) => {
         e.preventDefault();
 
-        // Later your backend will send the real role: "buyer", "artist" or "admin"
-        const role = "buyer";
+        const role = e.target.role.value;
 
-        // Where each user goes after login (change when you build the dashboards)
+        // Save selected role for the frontend demo
+        sessionStorage.setItem("kalakritiRole", role);
+
+        // Redirect according to selected role
         const pages = {
-            buyer: "/",
-            artist: "/",
-            admin: "/",
+            buyer: "/buyer-dashboard",
+            artist: "/artist-dashboard",
+            admin: "/admin",
         };
 
         navigate(pages[role]);
@@ -29,13 +31,40 @@ function Login() {
             <div className="auth-page">
                 <div className="auth-card">
                     <h2>Welcome Back</h2>
-                    <p className="auth-text">Login to your Kalakriti account</p>
+                    <p className="auth-text">
+                        Login to your Kalakriti account
+                    </p>
 
                     <form className="contact-form" onSubmit={handleSubmit}>
-                        <input type="email" name="email" placeholder="Email" required />
-                        <input type="password" name="password" placeholder="Password" required />
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email"
+                            required
+                        />
+
+                        <input
+                            type="password"
+                            name="password"
+                            placeholder="Password"
+                            required
+                        />
+
+                        <select name="role" required defaultValue="buyer">
+                            <option value="buyer">Login as Buyer</option>
+                            <option value="artist">Login as Artist</option>
+                            <option value="admin">Login as Admin</option>
+                        </select>
+
                         <button type="submit">Login</button>
                     </form>
+
+                    <p className="auth-text">
+                        <Link to="/forgot-password">
+                            Forgot Password?
+                        </Link>
+                    </p>
 
                     <p className="auth-text">
                         New here? <Link to="/register">Create an account</Link>

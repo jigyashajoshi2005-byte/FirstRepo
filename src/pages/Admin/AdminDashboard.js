@@ -1,235 +1,243 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 function AdminDashboard() {
     const navigate = useNavigate();
-    const [tab, setTab] = useState('dashboard');
 
-    // 1. Artists waiting for approval
-    const [artists, setArtists] = useState([
-        { id: 1, name: "Soyli Saha", email: "soyli@gmail.com", style: "Madhubani", status: "Pending" },
-        { id: 2, name: "Bhaskar Chitrakar", email: "bhaskar@gmail.com", style: "Abstract", status: "Pending" },
-        { id: 3, name: "Aarav Mehta", email: "aarav@gmail.com", style: "Landscape", status: "Approved" },
-    ]);
+    const [activeTab, setActiveTab] = useState("Dashboard");
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [newCategory, setNewCategory] = useState("");
+    const [categories, setCategories] = useState([]);
 
-    // 2. Art categories
-    const [categories, setCategories] = useState([
-        "Abstract", "Portrait", "Landscape", "Pop Art", "Cubism", "Madhubani"
-    ]);
-    const [newCat, setNewCat] = useState('');
-
-    // 3. Orders & transactions
-    const orders = [
-        { id: "ORD-101", buyer: "Mayur S.", art: "Colors of Dawn", amount: 18000, payment: "Paid", status: "Delivered" },
-        { id: "ORD-102", buyer: "Leeladhar G.", art: "Mriga Van Shobha", amount: 3899, payment: "Paid", status: "Shipped" },
-        { id: "ORD-103", buyer: "Priya K.", art: "Silent Gaze", amount: 12000, payment: "Paid", status: "Processing" },
+    const menuItems = [
+        { name: "Dashboard", icon: "⌂" },
+        { name: "Artist Approval", icon: "✧" },
+        { name: "Categories", icon: "▦" },
+        { name: "Orders", icon: "▤" },
+        { name: "Transactions", icon: "₹" },
+        { name: "All Users", icon: "♙" },
     ];
 
-    // 4. All users
-    const users = [
-        { id: 1, name: "Mayur S.", email: "mayur@gmail.com", role: "Buyer" },
-        { id: 2, name: "Leeladhar G.", email: "leeladhar@gmail.com", role: "Buyer" },
-        { id: 3, name: "Aarav Mehta", email: "aarav@gmail.com", role: "Artist" },
-        { id: 4, name: "Meera Joshi", email: "meera@gmail.com", role: "Artist" },
-    ];
-
-    function updateArtist(id, newStatus) {
-        setArtists(artists.map((a) => (a.id === id ? { ...a, status: newStatus } : a)));
+    function changeTab(name) {
+        setActiveTab(name);
+        setMenuOpen(false);
     }
 
     function addCategory(e) {
         e.preventDefault();
-        if (!newCat.trim()) return;
-        setCategories([...categories, newCat.trim()]);
-        setNewCat('');
+
+        if (!newCategory.trim()) return;
+
+        setCategories([...categories, newCategory.trim()]);
+        setNewCategory("");
     }
 
-    function deleteCategory(name) {
-        setCategories(categories.filter((c) => c !== name));
+    function deleteCategory(category) {
+        setCategories(categories.filter((item) => item !== category));
+    }
+
+    function renderContent() {
+        if (activeTab === "Dashboard") {
+            return (
+                <>
+                    <div className="admin-welcome">
+                        <div>
+                            <p className="admin-eyebrow">ADMINISTRATION</p>
+                            <h1>Welcome to Kalakriti</h1>
+                            <p>Manage your art marketplace from one place.</p>
+                        </div>
+                        <div className="admin-welcome-icon">✦</div>
+                    </div>
+
+                    <h2 className="admin-section-title">Overview</h2>
+
+                    <div className="admin-stats">
+                        {[
+                            ["Total Buyers", "♙"],
+                            ["Total Artists", "✧"],
+                            ["Total Artworks", "▧"],
+                            ["Platform Revenue", "₹"],
+                        ].map(([label, icon]) => (
+                            <div className="admin-stat-card" key={label}>
+                                <div className="admin-stat-icon">{icon}</div>
+                                <p>{label}</p>
+                                <h2>—</h2>
+                                <span>Available after backend connection</span>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="admin-empty-card">
+                        <div className="admin-empty-icon">✦</div>
+                        <h3>Your dashboard is ready</h3>
+                        <p>
+                            Your marketplace activity and statistics will appear here
+                            after connecting the backend.
+                        </p>
+                    </div>
+                </>
+            );
+        }
+
+        if (activeTab === "Categories") {
+            return (
+                <div className="admin-panel">
+                    <h2>Manage Categories</h2>
+                    <p className="admin-description">
+                        Add and manage artwork categories.
+                    </p>
+
+                    <form className="admin-category-form" onSubmit={addCategory}>
+                        <input
+                            type="text"
+                            placeholder="Enter category name"
+                            value={newCategory}
+                            onChange={(e) => setNewCategory(e.target.value)}
+                        />
+                        <button type="submit">+ Add Category</button>
+                    </form>
+
+                    {categories.length === 0 ? (
+                        <div className="admin-empty-card">
+                            <div className="admin-empty-icon">▦</div>
+                            <h3>No categories added yet</h3>
+                            <p>Categories you add here will appear in this list.</p>
+                        </div>
+                    ) : (
+                        <div className="admin-category-list">
+                            {categories.map((category) => (
+                                <div className="admin-category-item" key={category}>
+                                    <span>{category}</span>
+                                    <button onClick={() => deleteCategory(category)}>
+                                        Delete
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    )}
+
+                    <p className="admin-note">
+                        Note: These changes are temporary and will reset when the page
+                        reloads. Backend integration is needed to save them permanently.
+                    </p>
+                </div>
+            );
+        }
+
+        const descriptions = {
+            "Artist Approval": "Review and approve artist registration requests.",
+            Orders: "View and manage customer orders.",
+            Transactions: "View marketplace payment and transaction details.",
+            "All Users": "View registered buyers and artists.",
+        };
+
+        return (
+            <div className="admin-panel">
+                <h2>{activeTab}</h2>
+                <p className="admin-description">{descriptions[activeTab]}</p>
+
+                <div className="admin-empty-card">
+                    <div className="admin-empty-icon">✧</div>
+                    <h3>No data available yet</h3>
+                    <p>
+                        {activeTab} information will appear here after the backend
+                        is connected.
+                    </p>
+                </div>
+            </div>
+        );
     }
 
     return (
-        <div className="adm-wrap">
-            {/* Top Bar */}
-            <div className="adm-top">
-                <h2>KALAKRITI · Admin Panel</h2>
-                <button className="adm-logout" onClick={() => navigate('/login')}>
-                    Logout
-                </button>
-            </div>
+        <div className="admin-layout">
+            {menuOpen && (
+                <div
+                    className="admin-overlay"
+                    onClick={() => setMenuOpen(false)}
+                />
+            )}
 
-            {/* Navigation Tabs */}
-            <div className="adm-tabs">
-                <button className={tab === 'dashboard' ? 'chip active' : 'chip'} onClick={() => setTab('dashboard')}>
-                    Dashboard
-                </button>
-                <button className={tab === 'artists' ? 'chip active' : 'chip'} onClick={() => setTab('artists')}>
-                    Approve Artists
-                </button>
-                <button className={tab === 'categories' ? 'chip active' : 'chip'} onClick={() => setTab('categories')}>
-                    Manage Categories
-                </button>
-                <button className={tab === 'orders' ? 'chip active' : 'chip'} onClick={() => setTab('orders')}>
-                    Orders & Transactions
-                </button>
-                <button className={tab === 'users' ? 'chip active' : 'chip'} onClick={() => setTab('users')}>
-                    All Users
-                </button>
-            </div>
+            <aside className={`admin-sidebar ${menuOpen ? "open" : ""}`}>
+                <div className="admin-brand">
+                    <h2>KALAKRITI</h2>
+                    <span>ADMIN PANEL</span>
+                </div>
 
-            {/* 1. DASHBOARD SUMMARY */}
-            {tab === 'dashboard' && (
-                <div className="adm-cards">
-                    <div className="adm-card">
-                        <p>Total Buyers</p>
-                        <h3>124</h3>
+                <p className="admin-menu-label">MENU</p>
+
+                <nav className="admin-navigation">
+                    {menuItems.map((item) => (
+                        <button
+                            key={item.name}
+                            className={
+                                activeTab === item.name
+                                    ? "admin-nav-link active"
+                                    : "admin-nav-link"
+                            }
+                            onClick={() => changeTab(item.name)}
+                        >
+                            <span className="admin-nav-icon">{item.icon}</span>
+                            {item.name}
+                            {activeTab === item.name && (
+                                <span className="admin-nav-arrow">›</span>
+                            )}
+                        </button>
+                    ))}
+                </nav>
+
+                <div className="admin-sidebar-bottom">
+                    <div className="admin-profile">
+                        <div className="admin-avatar">A</div>
+                        <div>
+                            <strong>Administrator</strong>
+                            <span>Admin Account</span>
+                        </div>
                     </div>
-                    <div className="adm-card">
-                        <p>Total Artists</p>
-                        <h3>{artists.length}</h3>
+
+
+                    <button
+                        className="admin-logout"
+                        onClick={() => {
+                            sessionStorage.removeItem("kalakritiRole");
+                            navigate("/login", { replace: true });
+                        }}
+                    >
+                        <span>↪</span> Logout
+                    </button>
+
+                </div>
+            </aside>
+
+            <main className="admin-main">
+                <header className="admin-topbar">
+                    <button
+                        className="admin-menu-toggle"
+                        onClick={() => setMenuOpen(!menuOpen)}
+                        aria-label="Toggle navigation"
+                    >
+                        ☰
+                    </button>
+
+                    <div>
+                        <p>Kalakriti / Admin</p>
+                        <h3>{activeTab}</h3>
                     </div>
-                    <div className="adm-card">
-                        <p>Total Artworks</p>
-                        <h3>18</h3>
+
+                    <div className="admin-topbar-right">
+                        <span className="admin-status-dot" />
+                        Admin
                     </div>
-                    <div className="adm-card">
-                        <p>Platform Revenue</p>
-                        <h3>₹33,899</h3>
-                    </div>
-                </div>
-            )}
+                </header>
 
-            {/* 2. APPROVE / REJECT ARTISTS */}
-            {tab === 'artists' && (
-                <div className="adm-box">
-                    <h3>Artist Verification Requests</h3>
-                    <table className="adm-table">
-                        <thead>
-                            <tr>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Art Style</th>
-                                <th>Status</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {artists.map((a) => (
-                                <tr key={a.id}>
-                                    <td>{a.name}</td>
-                                    <td>{a.email}</td>
-                                    <td>{a.style}</td>
-                                    <td><strong>{a.status}</strong></td>
-                                    <td>
-                                        <button className="adm-btn ok" onClick={() => updateArtist(a.id, 'Approved')}>
-                                            Approve
-                                        </button>
-                                        <button className="adm-btn no" onClick={() => updateArtist(a.id, 'Rejected')}>
-                                            Reject
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            )}
+                <section className="admin-content">
+                    {renderContent()}
+                </section>
 
-            {/* 3. MANAGE CATEGORIES */}
-            {tab === 'categories' && (
-                <div className="adm-box">
-                    <h3>Manage Art Categories</h3>
-
-                    <form className="adm-form" onSubmit={addCategory}>
-                        <input
-                            type="text"
-                            placeholder="Enter new category (e.g. Oil Painting)"
-                            value={newCat}
-                            onChange={(e) => setNewCat(e.target.value)}
-                        />
-                        <button type="submit" className="adm-btn ok">Add Category</button>
-                    </form>
-
-                    <table className="adm-table">
-                        <thead>
-                            <tr>
-                                <th>Category Name</th>
-                                <th>Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {categories.map((cat) => (
-                                <tr key={cat}>
-                                    <td>{cat}</td>
-                                    <td>
-                                        <button className="adm-btn no" onClick={() => deleteCategory(cat)}>
-                                            Delete
-                                        </button>
-                                    </td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            )}
-
-            {/* 4. ORDERS & TRANSACTIONS */}
-            {tab === 'orders' && (
-                <div className="adm-box">
-                    <h3>All Orders & Transactions</h3>
-                    <table className="adm-table">
-                        <thead>
-                            <tr>
-                                <th>Order ID</th>
-                                <th>Buyer</th>
-                                <th>Artwork</th>
-                                <th>Amount</th>
-                                <th>Payment</th>
-                                <th>Order Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {orders.map((o) => (
-                                <tr key={o.id}>
-                                    <td>{o.id}</td>
-                                    <td>{o.buyer}</td>
-                                    <td>{o.art}</td>
-                                    <td>₹{o.amount.toLocaleString('en-IN')}</td>
-                                    <td>{o.payment}</td>
-                                    <td>{o.status}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            )}
-
-            {/* 5. ALL USERS */}
-            {tab === 'users' && (
-                <div className="adm-box">
-                    <h3>Registered Users</h3>
-                    <table className="adm-table">
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Name</th>
-                                <th>Email</th>
-                                <th>Role</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {users.map((u) => (
-                                <tr key={u.id}>
-                                    <td>{u.id}</td>
-                                    <td>{u.name}</td>
-                                    <td>{u.email}</td>
-                                    <td>{u.role}</td>
-                                </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                </div>
-            )}
+                <footer className="admin-footer">
+                    © 2026 Kalakriti. All rights reserved.
+                </footer>
+            </main>
         </div>
     );
 }

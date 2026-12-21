@@ -29,46 +29,46 @@ function AboutUs() {
 
                     <div className="row">
                         <div className="card">
-                            <img src={require("../assets/about_1.jpg")} alt="Abstracts" />
+                            <img src={require("../assets/about_1.jpg")} alt="Abstracts" className="cover" />
                             <h3>Abstracts</h3>
                         </div>
                         <div className="card">
-                            <img src={require("../assets/about_2.jpg")} alt="Portraits" />
+                            <img src={require("../assets/about_2.jpg")} alt="Portraits" className="cover" />
                             <h3>Portraits</h3>
                         </div>
                         <div className="card">
-                            <img src={require("../assets/about_3.avif")} alt="Landscapes" />
+                            <img src={require("../assets/about_3.avif")} alt="Landscapes" className="cover" />
                             <h3>Landscapes</h3>
                         </div>
                         <div className="card">
-                            <img src={require("../assets/about_4.jpg")} alt="Allegorical" />
+                            <img src={require("../assets/about_4.jpg")} alt="Allegorical" className="cover"/>
                             <h3>Allegorical</h3>
                         </div>
                         <div className="card">
-                            <img src={require("../assets/about_5.webp")} alt="Pop Art" />
+                            <img src={require("../assets/about_5.webp")} alt="Pop Art" className="cover" />
                             <h3>Pop Art</h3>
                         </div>
                     </div>
 
                     <div className="row">
                         <div className="card">
-                            <img src={require("../assets/about_6.avif")} alt="Hyperrealism" />
+                            <img src={require("../assets/about_6.avif")} alt="Hyperrealism" className="cover" />
                             <h3>Hyperrealism</h3>
                         </div>
                         <div className="card">
-                            <img src={require("../assets/about_7.jpg")} alt="Baroque" />
+                            <img src={require("../assets/about_7.jpg")} alt="Baroque" className="cover" />
                             <h3>Baroque</h3>
                         </div>
                         <div className="card">
-                            <img src={require("../assets/about_8.webp")} alt="Pointillism" />
+                            <img src={require("../assets/about_8.webp")} alt="Pointillism" className="cover" />
                             <h3>Pointillism</h3>
                         </div>
                         <div className="card">
-                            <img src={require("../assets/about_9.webp")} alt="Cubism" />
+                            <img src={require("../assets/about_9.webp")} alt="Cubism" className="cover" />
                             <h3>Cubism</h3>
                         </div>
                         <div className="card">
-                            <img src={require("../assets/about_10.jpg")} alt="Painterly" />
+                            <img src={require("../assets/about_10.jpg")} alt="Painterly" className="cover" />
                             <h3>Painterly</h3>
                         </div>
                     </div>
@@ -77,15 +77,15 @@ function AboutUs() {
                 <div className="box">
                     <h2>Who Uses Kalakriti?</h2>
                     <div className="row">
-                        <div className="info">
+                        <div className="info cover">
                             <h3>Buyer</h3>
                             <p>Search and filter artworks, save favourites, pay online and track orders.</p>
                         </div>
-                        <div className="info">
+                        <div className="info cover">
                             <h3>Artist</h3>
                             <p>Upload paintings, manage inventory and track sales and earnings.</p>
                         </div>
-                        <div className="info">
+                        <div className="info cover">
                             <h3>Admin</h3>
                             <p>Approves artists, manages categories and keeps the platform safe.</p>
                         </div>
@@ -95,19 +95,19 @@ function AboutUs() {
                 <div className="box">
                     <h2>Why Kalakriti?</h2>
                     <div className="row">
-                        <div className="info">
+                        <div className="info cover">
                             <h3>Buy Art You Love</h3>
                             <p>Original art for every budget and style.</p>
                         </div>
-                        <div className="info">
+                        <div className="info cover">
                             <h3>Verified Artists</h3>
                             <p>Every artist is approved by our admin.</p>
                         </div>
-                        <div className="info">
+                        <div className="info cover">
                             <h3>Support Artists</h3>
                             <p>No gallery commission, so artists earn more.</p>
                         </div>
-                        <div className="info">
+                        <div className="info cover">
                             <h3>Secure Payments</h3>
                             <p>Funds are held safely until delivery.</p>
                         </div>

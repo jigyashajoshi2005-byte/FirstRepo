@@ -6,7 +6,7 @@ import Footer from '../component/Footer';
 function Artists() {
     return (
         <>
-            <Header />
+        <Header />
 
             <div className="art-wrap">
                 <div className="art-head">
