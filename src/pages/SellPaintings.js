@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { FiUserPlus, FiImage } from 'react-icons/fi';
 import Header from '../component/Header';
 import Footer from '../component/Footer';
 
@@ -28,16 +29,46 @@ function SellPaintings() {
                     <p>Set your own price, showcase original art, and reach buyers across India.</p>
                 </div>
 
-                <div className="sell-offer">
-                    {/* <p className="h-date">Limited Time Offer · Valid for 1 Year</p> */}
-                    <h2>Artist Registration: ₹999 <span className="sell-old-price">₹1,499</span></h2>
-                    <p>Includes taxes. 25% commission applies on sold artworks.</p>
+                {/* Two-column cards */}
+                <div className="sell-grid">
+                    {/* Left Div: Register Now */}
+                    <div className="sell-card">
+                        <div className="sell-card-head">
+                            <span className="sell-icon"><FiUserPlus /></span>
+                            <h2>Register Now</h2>
+                        </div>
 
-                    <div className="sell-actions">
-                        <Link to="/artist-checkout" className="det-add">
+                        <h3>Artist Registration: ₹999 <span className="sell-old-price">₹1,499</span></h3>
+                        <p className="sell-sub">Includes taxes. There will be 25% commission applies on sold artworks.</p>
+
+                        <ul className="sell-list">
+                            <li>Quick &amp; easy registration under 5 minutes</li>
+                            <li>Dedicated verified artist profile</li>
+                            <li>Valid for 1 year with full benefits</li>
+                        </ul>
+
+                        <Link to="/artist-checkout" className="det-add sell-btn">
                             Register Now
                         </Link>
-                        <Link to="/upload-painting" className="det-add">
+                    </div>
+
+                    {/* Right Div: Upload Paintings */}
+                    <div className="sell-card">
+                        <div className="sell-card-head">
+                            <span className="sell-icon"><FiImage /></span>
+                            <h2>Upload Paintings</h2>
+                        </div>
+
+                        <h3>Showcase &amp; Sell Your Art</h3>
+                        <p className="sell-sub">Already registered? Start listing your original artwork online today.</p>
+
+                        <ul className="sell-list">
+                            <li>Unlimited artwork listings</li>
+                            <li>Add high-res photos, size, medium &amp; price</li>
+                            <li>Reach buyers across India instantly</li>
+                        </ul>
+
+                        <Link to="/upload-painting" className="det-add sell-btn">
                             Upload a Painting
                         </Link>
                     </div>

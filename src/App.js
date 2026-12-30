@@ -35,13 +35,24 @@ import AuthenticityGuarantee from "./pages/AuthenticityGuarantee";
 import Disclaimer from "./pages/Disclaimer";
 
 import AdminDashboard from "./pages/Admin/AdminDashboard";
-
+import ArtistApproval from "./pages/Admin/ArtistApproval";
+import CategoriesPage from "./pages/Admin/CategoriesPage";
+import OrdersPage from "./pages/Admin/OrdersPage";
+import TransactionsPage from "./pages/Admin/TransactionsPage";
+import AllUsersPage from "./pages/Admin/AllUsersPage";
+import FeedbackPage from "./pages/Admin/FeedbackPage";
 
 import ArtistDashboard from './pages/Artist/ArtistDashboard';
+import MyArtworks from "./pages/Artist/MyArtworks";
+import ArtistOrders from "./pages/Artist/ArtistOrders";
+import ArtistSales from "./pages/Artist/ArtistSales";
+import ArtistMyProfile from "./pages/Artist/ArtistMyProfile";
 
 import BuyerDashboard from './pages/Buyer/BuyerDashboard';
+import MyOrders from "./pages/Buyer/MyOrders";
+import BuyerProfile from "./pages/Buyer/BuyerProfile";
 
-// Replace with backend authentication later.
+
 function AdminRoute() {
   const role = sessionStorage.getItem("kalakritiRole");
 
@@ -87,11 +98,26 @@ function App() {
       <Route path="/authenticity-guarantee" element={<AuthenticityGuarantee />} />
       <Route path="/disclaimer" element={<Disclaimer />} />
 
-      <Route path="/admin" element={<AdminRoute />} />
+    {/* Admin */}
+      <Route path="/admin" element={<AdminDashboard />} />
+      <Route path="/artist-approval" element={<ArtistApproval />} />
+      <Route path="/admin/categories" element={<CategoriesPage/>}/>
+      <Route path="/admin/orders" element={<OrdersPage/>}/>
+      <Route path="/admin/transactions" element={<TransactionsPage/>}/>
+      <Route path="/admin/users" element={<AllUsersPage/>}/>
+      <Route path="/admin/feedback" element={<FeedbackPage/>}/>
 
+    {/* Artist */}
       <Route path="/artist-dashboard" element={<ArtistDashboard />} />
-
+      <Route path="/myartworks" element={<MyArtworks />} />
+      <Route path="/artistorders" element={<ArtistOrders />} />
+      <Route path="/artistsales" element={<ArtistSales/>} />
+      <Route path="/artistprofile" element={<ArtistMyProfile/>} />
+    
+    {/* Buyer */}
       <Route path="/buyer-dashboard" element={<BuyerDashboard />} />
+      <Route path="/myorders" element={<MyOrders />} />
+      <Route path="/buyer/profile" element={<BuyerProfile/>}/>
     </Routes>
   );
 }

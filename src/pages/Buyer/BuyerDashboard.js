@@ -1,198 +1,146 @@
-
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import BuyerSidebar from "./BuyerSidebar";
+import BuyerTopbar from "./BuyerTopbar";
+
 
 function BuyerDashboard() {
-  const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState("Dashboard");
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const menuItems = [
-    { name: "Dashboard", icon: "⌂" },
-    { name: "Browse Artworks", icon: "▧", path: "/paintings" },
-    { name: "My Wishlist", icon: "♡", path: "/myfav" },
-    { name: "My Cart", icon: "🛒", path: "/mycart" },
-    { name: "My Orders", icon: "▤" },
-    { name: "My Profile", icon: "♙" },
+  const [searchQuery, setSearchQuery] = useState("");
+  const topCards = [
+    ["Saved Favourites", "—", "♡"],
+    ["Cart Items", "—", "🛒"],
+    ["Total Orders", "—", "▤"],
+    ["Total Spent", "—", "₹"],
   ];
 
-  function changeTab(item) {
-    setMenuOpen(false);
+  return (
+    <div className="buyer-layout">
+      <BuyerSidebar
+        menuOpen={menuOpen}
+        setMenuOpen={setMenuOpen}
+      />
 
-    if (item.path) {
-      navigate(item.path);
-    } else {
-      setActiveTab(item.name);
-    }
-  }
+      <main className="buyer-main">
+        <BuyerTopbar
+          pageTitle="Dashboard"
+          menuOpen={menuOpen}
+          setMenuOpen={setMenuOpen}
+          searchValue={searchQuery}
+          onSearchChange={setSearchQuery}
+        />
 
-  function renderContent() {
-    if (activeTab === "Dashboard") {
-      return (
-        <>
-          <div className="buyer-welcome">
-            <div>
-              <p className="buyer-eyebrow">YOUR ART SPACE</p>
-              <h1>Welcome to Your Dashboard!</h1>
-              <p>Discover beautiful artworks and find something you love.</p>
-              <button onClick={() => navigate("/paintings")}>
-                Explore Artworks →
-              </button>
-            </div>
-            <div className="buyer-welcome-icon">♡</div>
+        <section className="buyer-content">
+          <div className="bd-hero">
+            <h2>Welcome to Your Dashboard!</h2>
+            <p>Discover beautiful artworks, track your purchases, and manage your art collection.</p>
           </div>
 
-          <h2 className="buyer-section-title">Your Shopping Overview</h2>
-
-          <div className="buyer-stats">
-            {[
-              ["My Wishlist", "♡"],
-              ["Cart Items", "🛒"],
-              ["My Orders", "▤"],
-            ].map(([label, icon]) => (
-              <div className="buyer-stat-card" key={label}>
-                <div className="buyer-stat-icon">{icon}</div>
-                <p>{label}</p>
-                <h2>—</h2>
-                <span>Available after backend connection</span>
+          <div className="bd-stats">
+            {topCards.map(([label, value, icon]) => (
+              <div className="bd-stat" key={label}>
+                <div>
+                  <p>{label}</p>
+                  <strong>{value}</strong>
+                </div>
+                <span>{icon}</span>
               </div>
             ))}
           </div>
 
-          <div className="buyer-empty-card">
-            <div className="buyer-empty-icon">✧</div>
-            <h3>Your art journey starts here!</h3>
-            <p>
-              Browse paintings, save your favourites, and add
-              beautiful artworks to your cart.
+          <div className="buyer-panel">
+            <h2>My Recent Orders</h2>
+            <p className="buyer-description">
+              Delivery status, payment status and ratings for your purchases.
             </p>
-            <button onClick={() => navigate("/paintings")}>
-              Browse Paintings
-            </button>
-          </div>
-        </>
-      );
-    }
 
-    const sections = {
-      "My Orders": {
-        title: "My Orders",
-        description: "Track your purchased artworks and order details.",
-        icon: "▤",
-      },
-      "My Profile": {
-        title: "My Profile",
-        description: "Manage your personal information and account details.",
-        icon: "♙",
-      },
-    };
-
-    const section = sections[activeTab];
-
-    return (
-      <div className="buyer-panel">
-        <h2>{section.title}</h2>
-        <p className="buyer-description">{section.description}</p>
-
-        <div className="buyer-empty-card">
-          <div className="buyer-empty-icon">{section.icon}</div>
-          <h3>No information available yet</h3>
-          <p>
-            {section.title} details will appear here after
-            backend integration.
-          </p>
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="buyer-layout">
-      {menuOpen && (
-        <div
-          className="buyer-overlay"
-          onClick={() => setMenuOpen(false)}
-        />
-      )}
-
-      <aside className={`buyer-sidebar ${menuOpen ? "open" : ""}`}>
-        <div className="buyer-brand">
-          <h2>KALAKRITI</h2>
-          <span>BUYER SPACE</span>
-        </div>
-
-        <p className="buyer-menu-label">MENU</p>
-
-        <nav className="buyer-navigation">
-          {menuItems.map((item) => (
-            <button
-              key={item.name}
-              className={
-                activeTab === item.name
-                  ? "buyer-nav-link active"
-                  : "buyer-nav-link"
-              }
-              onClick={() => changeTab(item)}
-            >
-              <span className="buyer-nav-icon">{item.icon}</span>
-              {item.name}
-              {activeTab === item.name && (
-                <span className="buyer-nav-arrow">›</span>
-              )}
-            </button>
-          ))}
-        </nav>
-
-        <div className="buyer-sidebar-bottom">
-          <div className="buyer-profile">
-            <div className="buyer-avatar">B</div>
-            <div>
-              <strong>Buyer Account</strong>
-              <span>Kalakriti Member</span>
+            <div className="buyer-table-wrap">
+              <table className="buyer-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Artwork</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan="5" className="buyer-empty-row">
+                      <strong>No Orders Yet</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
 
-          <button
-            className="buyer-logout"
-            onClick={() => {
-              sessionStorage.removeItem("kalakritiRole");
-              navigate("/login", { replace: true });
-            }}
-          >
-            ↪ Logout
-          </button>
-        </div>
-      </aside>
+            {/* Payments */}
+          <div className="buyer-panel">
+            <h2>My Payments</h2>
+            <p className="buyer-description">
+              Payment status details for smooth transaction and Delivery.
+            </p>
 
-      <main className="buyer-main">
-        <header className="buyer-topbar">
-          <button
-            className="buyer-menu-toggle"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle navigation"
-          >
-            ☰
-          </button>
-
-          <div>
-            <p>Kalakriti / Buyer</p>
-            <h3>{activeTab}</h3>
+            <div className="buyer-table-wrap">
+              <table className="buyer-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Payment ID</th>
+                    <th>Artwork</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colSpan="5" className="buyer-empty-row">
+                      <strong>No Payments Yet</strong>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div className="buyer-topbar-right">
-            <span className="buyer-status-dot" />
-            Buyer
-          </div>
-        </header>
+          <div className="bd-row">
+            <div className="buyer-dashboard-side-col">
+              <div className="buyer-side-card">
+                <h3>Delivery &amp; Profile</h3>
+                <p className="buyer-side-meta">Name: —</p>
+                <p className="buyer-side-meta">Email: —</p>
+                <p className="buyer-side-meta">Delivery Address: Not added yet</p>
+              </div>
 
-        <section className="buyer-content">
-          {renderContent()}
+              <div className="buyer-side-card">
+                <h3>Cart Summary</h3>
+                <p className="buyer-side-meta">Your cart is empty.</p>
+                <Link to="/mycart" className="buyer-primary-btn">Go to Cart</Link>
+              </div>
+            </div>
+
+            <div className="buyer-dashboard-side-col">
+              <div className="buyer-side-card">
+                <h3>Quick Links</h3>
+                <div className="buyer-side-actions">
+                  <Link to="/paintings" className="buyer-side-link">Browse Artworks <span>→</span></Link>
+                  <Link to="/myfav" className="buyer-side-link">My Wishlist <span>→</span></Link>
+                  <Link to="/myorders" className="buyer-side-link">My Orders <span>→</span></Link>
+                  <Link to="/buyer/profile" className="buyer-side-link">Buyer Profile <span>→</span></Link>
+                </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         <footer className="buyer-footer">
           © 2026 Kalakriti. All rights reserved.
         </footer>
       </main>
+
     </div>
   );
 }

@@ -42,7 +42,7 @@
         title: "Broken Faces",
         artist: "Kriti Verma",
         category: "Cubism",
-        price: 15000,
+        price: 9000,
         img: require("../assets/cubism_1.jpg"),
         artistImg: require("../assets/artist_5.jpg")
     },
@@ -68,7 +68,7 @@
         title: "Mriga Van Shobha",
         artist: "Soyli Saha",
         category: "Madhubani",
-        price: 3899,
+        price: 38990,
         img: require("../assets/seller_2.png"),
         artistImg: require("../assets/artist_7.jpg"),
         bestSeller: true
@@ -87,7 +87,7 @@
         title: "Afrocentric Abstract Pop Art",
         artist: "Aditya Kapoor",
         category: "Pop Art",
-        price: 2999,
+        price: 29999,
         img: require("../assets/pop_3.jpg")
     },
     {
@@ -141,7 +141,7 @@
         title: "Misty Hills",
         artist: "Rohan Patel",
         category: "Landscape",
-        price: 19000,
+        price: 5000,
         img: require("../assets/land_2.png"),
         landscape: true
     },
@@ -200,7 +200,7 @@
         title: "Don't Look Away",
         artist: "Isha Shah",
         category: "Pop Art",
-        price: 2099,
+        price: 20000,
         img: require("../assets/pop_1.jpg")
     },
     {

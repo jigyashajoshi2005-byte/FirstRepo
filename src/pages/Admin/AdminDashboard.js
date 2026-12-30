@@ -1,237 +1,292 @@
-
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import AdminSidebar from "./AdminSidebar";
+import AdminTopbar from "./AdminTopbar";
 
 function AdminDashboard() {
-    const navigate = useNavigate();
-
-    const [activeTab, setActiveTab] = useState("Dashboard");
     const [menuOpen, setMenuOpen] = useState(false);
-    const [newCategory, setNewCategory] = useState("");
-    const [categories, setCategories] = useState([]);
 
-    const menuItems = [
-        { name: "Dashboard", icon: "⌂" },
-        { name: "Artist Approval", icon: "✧" },
-        { name: "Categories", icon: "▦" },
-        { name: "Orders", icon: "▤" },
-        { name: "Transactions", icon: "₹" },
-        { name: "All Users", icon: "♙" },
+    // Read saved lists from localStorage
+    const users = JSON.parse(localStorage.getItem("users")) || [];
+    const artworks = JSON.parse(localStorage.getItem("artworks")) || [];
+    const orders = JSON.parse(localStorage.getItem("orders")) || [];
+    const transactions = JSON.parse(localStorage.getItem("transactions")) || [];
+    const categories = JSON.parse(localStorage.getItem("categories")) || [];
+
+    // Count buyers and artists
+    const buyers = users.filter((u) => u.role?.toLowerCase() === "buyer").length;
+    const artists = users.filter((u) => u.role?.toLowerCase() === "artist").length;
+
+    // Artists still waiting for approval
+    const pendingArtists = users.filter(
+        (u) =>
+            u.role?.toLowerCase() === "artist" &&
+            (u.status || "pending").toLowerCase() !== "active"
+    );
+
+    // Paintings still waiting for check
+    const pendingArtworks = artworks.filter(
+        (a) => (a.status || "pending").toLowerCase() === "pending"
+    ).length;
+
+    // Money totals
+    const revenue = transactions.reduce(
+        (sum, t) => sum + Number(t.amount || t.total || 0),
+        0
+    );
+
+    const escrowTotal = transactions
+        .filter((t) => (t.status || "escrow").toLowerCase() === "escrow")
+        .reduce((sum, t) => sum + Number(t.amount || t.total || 0), 0);
+
+    const settledTotal = transactions
+        .filter((t) => (t.status || "").toLowerCase() === "settled")
+        .reduce((sum, t) => sum + Number(t.amount || t.total || 0), 0);
+
+    const formatINR = (num) => `₹${Number(num || 0).toLocaleString("en-IN")}`;
+
+    const topCards = [
+        ["Total Buyers", buyers, "♙"],
+        ["Total Artists", artists, "✧"],
+        ["Total Artworks", artworks.length, "▧"],
+        ["Platform Revenue", formatINR(revenue), "₹"]
     ];
-
-    function changeTab(name) {
-        setActiveTab(name);
-        setMenuOpen(false);
-    }
-
-    function addCategory(e) {
-        e.preventDefault();
-
-        if (!newCategory.trim()) return;
-
-        setCategories([...categories, newCategory.trim()]);
-        setNewCategory("");
-    }
-
-    function deleteCategory(category) {
-        setCategories(categories.filter((item) => item !== category));
-    }
-
-    function renderContent() {
-        if (activeTab === "Dashboard") {
-            return (
-                <>
-                    <div className="admin-welcome">
-                        <div>
-                            <p className="admin-eyebrow">ADMINISTRATION</p>
-                            <h1>Welcome to Kalakriti</h1>
-                            <p>Manage your art marketplace from one place.</p>
-                        </div>
-                        <div className="admin-welcome-icon">✦</div>
-                    </div>
-
-                    <h2 className="admin-section-title">Overview</h2>
-
-                    <div className="admin-stats">
-                        {[
-                            ["Total Buyers", "♙"],
-                            ["Total Artists", "✧"],
-                            ["Total Artworks", "▧"],
-                            ["Platform Revenue", "₹"],
-                        ].map(([label, icon]) => (
-                            <div className="admin-stat-card" key={label}>
-                                <div className="admin-stat-icon">{icon}</div>
-                                <p>{label}</p>
-                                <h2>—</h2>
-                                <span>Available after backend connection</span>
-                            </div>
-                        ))}
-                    </div>
-
-                    <div className="admin-empty-card">
-                        <div className="admin-empty-icon">✦</div>
-                        <h3>Your dashboard is ready</h3>
-                        <p>
-                            Your marketplace activity and statistics will appear here
-                            after connecting the backend.
-                        </p>
-                    </div>
-                </>
-            );
-        }
-
-        if (activeTab === "Categories") {
-            return (
-                <div className="admin-panel">
-                    <h2>Manage Categories</h2>
-                    <p className="admin-description">
-                        Add and manage artwork categories.
-                    </p>
-
-                    <form className="admin-category-form" onSubmit={addCategory}>
-                        <input
-                            type="text"
-                            placeholder="Enter category name"
-                            value={newCategory}
-                            onChange={(e) => setNewCategory(e.target.value)}
-                        />
-                        <button type="submit">+ Add Category</button>
-                    </form>
-
-                    {categories.length === 0 ? (
-                        <div className="admin-empty-card">
-                            <div className="admin-empty-icon">▦</div>
-                            <h3>No categories added yet</h3>
-                            <p>Categories you add here will appear in this list.</p>
-                        </div>
-                    ) : (
-                        <div className="admin-category-list">
-                            {categories.map((category) => (
-                                <div className="admin-category-item" key={category}>
-                                    <span>{category}</span>
-                                    <button onClick={() => deleteCategory(category)}>
-                                        Delete
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
-                    )}
-
-                    <p className="admin-note">
-                        Note: These changes are temporary and will reset when the page
-                        reloads. Backend integration is needed to save them permanently.
-                    </p>
-                </div>
-            );
-        }
-
-        const descriptions = {
-            "Artist Approval": "Review and approve artist registration requests.",
-            Orders: "View and manage customer orders.",
-            Transactions: "View marketplace payment and transaction details.",
-            "All Users": "View registered buyers and artists.",
-        };
-
-        return (
-            <div className="admin-panel">
-                <h2>{activeTab}</h2>
-                <p className="admin-description">{descriptions[activeTab]}</p>
-
-                <div className="admin-empty-card">
-                    <div className="admin-empty-icon">✧</div>
-                    <h3>No data available yet</h3>
-                    <p>
-                        {activeTab} information will appear here after the backend
-                        is connected.
-                    </p>
-                </div>
-            </div>
-        );
-    }
 
     return (
         <div className="admin-layout">
-            {menuOpen && (
-                <div
-                    className="admin-overlay"
-                    onClick={() => setMenuOpen(false)}
-                />
-            )}
+            <AdminSidebar menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
-            <aside className={`admin-sidebar ${menuOpen ? "open" : ""}`}>
-                <div className="admin-brand">
-                    <h2>KALAKRITI</h2>
-                    <span>ADMIN PANEL</span>
-                </div>
+            <main className="admin-main">
+                <AdminTopbar pageTitle="Dashboard" menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
 
-                <p className="admin-menu-label">MENU</p>
+                <section className="admin-content">
+                    <div className="admin-panel">
+                        <h2>Welcome to Kalakriti!</h2>
+                        <p className="admin-description">Quick summary of your art store.</p>
 
-                <nav className="admin-navigation">
-                    {menuItems.map((item) => (
-                        <button
-                            key={item.name}
-                            className={
-                                activeTab === item.name
-                                    ? "admin-nav-link active"
-                                    : "admin-nav-link"
-                            }
-                            onClick={() => changeTab(item.name)}
-                        >
-                            <span className="admin-nav-icon">{item.icon}</span>
-                            {item.name}
-                            {activeTab === item.name && (
-                                <span className="admin-nav-arrow">›</span>
-                            )}
-                        </button>
-                    ))}
-                </nav>
-
-                <div className="admin-sidebar-bottom">
-                    <div className="admin-profile">
-                        <div className="admin-avatar">A</div>
-                        <div>
-                            <strong>Administrator</strong>
-                            <span>Admin Account</span>
+                        <div className="admin-simple-stats">
+                            {topCards.map(([label, value, icon]) => (
+                                <div className="admin-simple-card" key={label}>
+                                    <span>{icon}</span>
+                                    <p>{label}</p>
+                                    <h2>{value}</h2>
+                                </div>
+                            ))}
                         </div>
                     </div>
 
+                    <div className="admin-dashboard-grid">
+                        <div className="admin-dashboard-main-col">
+                            {/* New Uploaded Paintings */}
+                            <div className="admin-panel admin-dashboard-section">
+                                <h2>New Uploaded Paintings</h2>
+                                <p className="admin-description">New paintings sent by artists.</p>
 
-                    <button
-                        className="admin-logout"
-                        onClick={() => {
-                            sessionStorage.removeItem("kalakritiRole");
-                            navigate("/login", { replace: true });
-                        }}
-                    >
-                        <span>↪</span> Logout
-                    </button>
+                                <div className="admin-table-wrap">
+                                    <table className="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Art ID</th>
+                                                <th>Painting</th>
+                                                <th>Artist</th>
+                                                <th>Category</th>
+                                                <th>Price</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {artworks.length === 0 ? (
+                                                <tr>
+                                                    <td colSpan="6" className="artist-empty-row">
+                                                        <strong>No New Paintings</strong> — New uploads will show here.
+                                                    </td>
+                                                </tr>
+                                            ) : (
+                                                artworks.slice(0, 6).map((art, i) => {
+                                                    const status = (art.status || "Pending").toLowerCase();
+                                                    return (
+                                                        <tr key={art.id || i}>
+                                                            <td>{art.id || `ART-${i + 101}`}</td>
+                                                            <td>{art.title || art.name || "Untitled"}</td>
+                                                            <td>{art.artist || art.artistName || "Artist"}</td>
+                                                            <td>{art.category || art.artType || "Abstract"}</td>
+                                                            <td>{formatINR(art.price)}</td>
+                                                            <td>
+                                                                <span className={`status-pill status-${status}`}>
+                                                                    {art.status || "Pending"}
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
 
-                </div>
-            </aside>
+                            {/* Recent Orders */}
+                            <div className="admin-panel admin-dashboard-section">
+                                <h2>Recent Orders</h2>
+                                <p className="admin-description">Orders placed by buyers.</p>
 
-            <main className="admin-main">
-                <header className="admin-topbar">
-                    <button
-                        className="admin-menu-toggle"
-                        onClick={() => setMenuOpen(!menuOpen)}
-                        aria-label="Toggle navigation"
-                    >
-                        ☰
-                    </button>
+                                <div className="admin-table-wrap">
+                                    <table className="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <th>Buyer</th>
+                                                <th>Artwork</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {orders.length === 0 ? (
+                                                <tr>
+                                                    <td colSpan="5" className="artist-empty-row">
+                                                        <strong>No Orders Yet</strong> — Buyer orders will show here.
+                                                    </td>
+                                                </tr>
+                                            ) : (
+                                                orders.slice(0, 6).map((order, i) => {
+                                                    const status = (order.status || "Processing").toLowerCase();
+                                                    return (
+                                                        <tr key={order.id || i}>
+                                                            <td>{order.id || `ORD-${i + 201}`}</td>
+                                                            <td>{order.buyerName || order.buyer || "Buyer"}</td>
+                                                            <td>{order.artworkTitle || order.title || "Painting"}</td>
+                                                            <td>{formatINR(order.total || order.amount)}</td>
+                                                            <td>
+                                                                <span className={`status-pill status-${status}`}>
+                                                                    {order.status || "Processing"}
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
 
-                    <div>
-                        <p>Kalakriti / Admin</p>
-                        <h3>{activeTab}</h3>
+                            {/* All Transactions */}
+                            <div className="admin-panel admin-dashboard-section">
+                                <h2>All Transactions</h2>
+                                <p className="admin-description">Payments, holds, and payouts.</p>
+
+                                <div className="admin-table-wrap">
+                                    <table className="admin-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Txn ID</th>
+                                                <th>Order Ref</th>
+                                                <th>Method</th>
+                                                <th>Amount</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {transactions.length === 0 ? (
+                                                <tr>
+                                                    <td colSpan="5" className="artist-empty-row">
+                                                        <strong>No Transactions</strong> — Payment records will show here.
+                                                    </td>
+                                                </tr>
+                                            ) : (
+                                                transactions.slice(0, 6).map((txn, i) => {
+                                                    const status = (txn.status || "Escrow").toLowerCase();
+                                                    return (
+                                                        <tr key={txn.id || i}>
+                                                            <td>{txn.id || `TXN-${i + 901}`}</td>
+                                                            <td>{txn.orderId || `ORD-${i + 201}`}</td>
+                                                            <td>{txn.method || txn.paymentMethod || "UPI / Card"}</td>
+                                                            <td>{formatINR(txn.amount || txn.total)}</td>
+                                                            <td>
+                                                                <span className={`status-pill status-${status}`}>
+                                                                    {txn.status || "Escrow"}
+                                                                </span>
+                                                            </td>
+                                                        </tr>
+                                                    );
+                                                })
+                                            )}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* Side cards */}
+                        <aside className="admin-dashboard-side-col">
+                            <div className="admin-side-card">
+                                <h3>Escrow & Payouts</h3>
+                                <p className="admin-side-meta">Money and review counts.</p>
+                                <div className="admin-kv-list">
+                                    <div className="admin-kv-row">
+                                        <span>Held in Escrow</span>
+                                        <strong>{formatINR(escrowTotal)}</strong>
+                                    </div>
+                                    <div className="admin-kv-row">
+                                        <span>Settled Payouts</span>
+                                        <strong>{formatINR(settledTotal)}</strong>
+                                    </div>
+                                    <div className="admin-kv-row">
+                                        <span>Pending Artworks</span>
+                                        <strong>{pendingArtworks}</strong>
+                                    </div>
+                                    <div className="admin-kv-row">
+                                        <span>Categories</span>
+                                        <strong>{categories.length || 6}</strong>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="admin-side-card">
+                                <h3>Artist Verification Queue</h3>
+                                <p className="admin-side-meta">
+                                    {pendingArtists.length} artist(s) waiting.
+                                </p>
+                                {pendingArtists.length === 0 ? (
+                                    <p className="admin-side-meta">No pending approvals.</p>
+                                ) : (
+                                    pendingArtists.slice(0, 4).map((artist, i) => (
+                                        <div className="admin-mini-item" key={artist.email || i}>
+                                            <div>
+                                                <strong>{artist.name || artist.fullName || "Artist"}</strong>
+                                                <small>{artist.artType || artist.category || "Art"}</small>
+                                            </div>
+                                            <span className="status-pill status-pending">Pending</span>
+                                        </div>
+                                    ))
+                                )}
+                            </div>
+
+                            <div className="admin-side-card">
+                                <h3>Quick Links</h3>
+                                <p className="admin-side-meta">Open admin pages.</p>
+                                <div className="admin-side-actions">
+                                    <Link to="/artist-approval" className="admin-side-link">
+                                        <span>Approve Artists</span>
+                                        <span>→</span>
+                                    </Link>
+                                    <Link to="/admin/categories" className="admin-side-link">
+                                        <span>Categories</span>
+                                        <span>→</span>
+                                    </Link>
+                                    <Link to="/admin/orders" className="admin-side-link">
+                                        <span>All Orders</span>
+                                        <span>→</span>
+                                    </Link>
+                                    <Link to="/admin/transactions" className="admin-side-link">
+                                        <span>Transactions</span>
+                                        <span>→</span>
+                                    </Link>
+                                </div>
+                            </div>
+                        </aside>
                     </div>
-
-                    <div className="admin-topbar-right">
-                        <span className="admin-status-dot" />
-                        Admin
-                    </div>
-                </header>
-
-                <section className="admin-content">
-                    {renderContent()}
                 </section>
 
                 <footer className="admin-footer">
